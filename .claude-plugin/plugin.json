@@ -1,0 +1,12 @@
+{
+  "name": "alim",
+  "version": "1.0.0",
+  "description": "Search meetings, transcripts and summaries, manage todos, save email drafts, schedule meetings, and link records in Alim.",
+  "author": {
+    "name": "Akyon Labs",
+    "url": "https://alim.akyonlabs.com"
+  },
+  "homepage": "https://alim.akyonlabs.com/docs/mcp/",
+  "keywords": ["meetings", "transcription", "todos", "calendar", "knowledge"],
+  "mcpServers": "./mcp.json"
+}

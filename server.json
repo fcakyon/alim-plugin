@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.akyonlabs.alim/mcp",
+  "title": "Alim",
+  "description": "Search meetings, transcripts and summaries, manage todos, save drafts and schedule meetings.",
+  "version": "1.0.0",
+  "websiteUrl": "https://alim.akyonlabs.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://alim.akyonlabs.com/mcp"
+    }
+  ]
+}

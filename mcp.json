@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "alim": {
+      "type": "streamable-http",
+      "url": "https://alim.akyonlabs.com/mcp"
+    }
+  }
+}

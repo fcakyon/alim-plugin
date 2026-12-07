@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "alim",
+  "displayName": "Alim",
+  "version": "1.0.0",
+  "description": "Search meetings, transcripts and summaries, manage todos, save email drafts, schedule meetings, and link records in Alim.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Summarize my latest meeting and list my open todos",
+    "Triage my open todos against recent meetings",
+    "Draft a follow-up email and action items for my last meeting"
+  ],
+  "author": {
+    "name": "Akyon Labs",
+    "url": "https://alim.akyonlabs.com"
+  },
+  "homepage": "https://alim.akyonlabs.com/docs/mcp/",
+  "keywords": ["meetings", "transcription", "todos", "calendar", "knowledge"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Alim",
+        "shortDescription": "Meetings, todos and notes",
+        "longDescription": "Search and review your recorded meetings, transcripts, summaries and screenshots, manage todos, save unsent email drafts, schedule meetings, and link people, projects, topics and connected accounts in Alim.",
+        "developerName": "Akyon Labs",
+        "category": "Productivity",
+        "websiteURL": "https://alim.akyonlabs.com",
+        "supportURL": "https://alim.akyonlabs.com/support/",
+        "privacyPolicyURL": "https://alim.akyonlabs.com/privacy/",
+        "termsOfServiceURL": "https://alim.akyonlabs.com/terms/",
+        "defaultPrompt": [
+          "Summarize my latest meeting and list my open todos",
+          "Triage my open todos against recent meetings",
+          "Draft a follow-up email and action items for my last meeting"
+        ],
+        "brandColor": "#ff5317",
+        "brandColorDark": "#ff6a33",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
