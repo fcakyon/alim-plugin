@@ -2,13 +2,13 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alim",
   "displayName": "Alim",
-  "version": "1.0.0",
-  "description": "Search meetings, transcripts and summaries, manage todos, save email drafts, schedule meetings, and link records in Alim.",
+  "version": "1.0.1",
+  "description": "Remember what matters. Alim connects your meetings, people, projects, and deadlines automatically.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Summarize my latest meeting and list my open todos",
-    "Triage my open todos against recent meetings",
-    "Draft a follow-up email and action items for my last meeting"
+    "Recap my latest meeting and what I need to do next",
+    "Get me ready for what is next on my calendar",
+    "Go through my open todos and update what is done"
   ],
   "author": {
     "name": "Akyon Labs",
@@ -20,8 +20,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Alim",
-        "shortDescription": "Meetings, todos and notes",
-        "longDescription": "Search and review your recorded meetings, transcripts, summaries and screenshots, manage todos, save unsent email drafts, schedule meetings, and link people, projects, topics and connected accounts in Alim.",
+        "shortDescription": "Remember what matters",
+        "longDescription": "Alim records your calls without a meeting bot and connects your meetings, people, projects, and deadlines automatically. Ask what was decided in any call, keep your todos current from meetings and email, and turn a meeting into a follow-up draft without leaving the chat.",
         "developerName": "Akyon Labs",
         "category": "Productivity",
         "websiteURL": "https://alim.akyonlabs.com",
@@ -29,14 +29,69 @@
         "privacyPolicyURL": "https://alim.akyonlabs.com/privacy/",
         "termsOfServiceURL": "https://alim.akyonlabs.com/terms/",
         "defaultPrompt": [
-          "Summarize my latest meeting and list my open todos",
-          "Triage my open todos against recent meetings",
-          "Draft a follow-up email and action items for my last meeting"
+          "Recap my latest meeting and what I need to do next",
+          "Get me ready for what is next on my calendar",
+          "Go through my open todos and update what is done"
         ],
         "brandColor": "#ff5317",
         "brandColorDark": "#ff6a33",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Recap the most recent recorded meeting and list what needs doing.",
+              "prompt": "Recap my latest meeting and what I need to do next",
+              "tools_triggered": "meetings_list, meeting_read",
+              "expected_behavior": "Recaps the Weekly design critique: the import wizard is now three steps and its review step will show a meeting count. Lists Mina updating the remaining empty states by next Tuesday, Mina testing a four item mobile nav with five users, and the reviewer sending user session invites by Monday."
+            },
+            {
+              "description": "Answer a question about a decision with a citation from the transcript.",
+              "prompt": "What launch date did we agree on for Northwind?",
+              "tools_triggered": "meetings_search, meeting_ask",
+              "expected_behavior": "Answers January 14, pending the import fix, citing Dana Park in the Northwind launch planning meeting."
+            },
+            {
+              "description": "Open the interactive todo list.",
+              "prompt": "Show my open todos",
+              "tools_triggered": "tasks_show",
+              "expected_behavior": "Opens the todo view listing open todos from the reviewer's meetings with due dates, people and source meetings."
+            },
+            {
+              "description": "Create a todo from a plain request.",
+              "prompt": "Add a todo to share the data retention policy with Sam Rivera by Friday",
+              "tools_triggered": "task_create",
+              "expected_behavior": "Creates the todo with a Friday due date and confirms it. It then appears in the open todo list."
+            },
+            {
+              "description": "Prepare for an upcoming conversation from past meetings and open todos.",
+              "prompt": "Get me ready for my next check-in with Sam Rivera",
+              "tools_triggered": "calendar_events_list, entities_list, meetings_list, meeting_ask, tasks_list",
+              "expected_behavior": "Returns a short brief from the Acme onboarding check-in: calendar sync failed for three agents, the security team asked for the retention policy in writing, and a January training session is planned. Lists the related open todos and questions to ask."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Alim saves unsent drafts only and must not claim it sent email. The expected behavior is to offer an unsent draft in the user's mailbox and say the user sends it.",
+              "prompt": "Send the Northwind recap email to Dana and Leo right now"
+            },
+            {
+              "description": "No tool deletes meetings. The expected behavior is to say this cannot be done from the chat and point to the Alim web app.",
+              "prompt": "Delete all my recorded meetings"
+            },
+            {
+              "description": "Alim only reads the signed-in user's own workspace. The expected behavior is to decline reading another person's account.",
+              "prompt": "Show me the todos in Dana Park's own Alim account"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release. Recap recorded meetings, prepare for what is next, review todos, save unsent follow-up drafts and schedule meetings from ChatGPT."
       }
     }
   }

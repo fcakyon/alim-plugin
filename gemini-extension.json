@@ -1,7 +1,7 @@
 {
   "name": "alim",
-  "version": "1.0.0",
-  "description": "Search meetings, transcripts and summaries, manage todos, save email drafts, schedule meetings, and link records in Alim.",
+  "version": "1.0.1",
+  "description": "Remember what matters. Alim connects your meetings, people, projects, and deadlines automatically.",
   "mcpServers": {
     "alim": {
       "httpUrl": "https://alim.akyonlabs.com/mcp"
