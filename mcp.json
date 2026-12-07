@@ -1,8 +1,21 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "alim": {
       "type": "streamable-http",
-      "url": "https://alim.akyonlabs.com/mcp"
+      "url": "https://alim.akyonlabs.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationUrl": "https://alim.akyonlabs.com/oauth/authorize",
+            "tokenUrl": "https://alim.akyonlabs.com/oauth/token"
+          }
+        }
+      }
     }
   }
 }
