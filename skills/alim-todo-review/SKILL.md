@@ -15,7 +15,7 @@ Work through the user's open todos one at a time and change only what the user a
 4. Propose one action per todo and cite the passages behind it with the speaker and timestamp, for example "Ayse at 12:40".
    - Still open but outdated: `task_update` with only the fields that change, such as `text`, `due_at`, `assignee_person_id` or `project_id`. Omitted fields stay as they are.
    - Already done: `task_update` with `state: "done"`.
-   - Not a real todo or a duplicate: `task_retract`. Ask the user first and wait for a clear yes. Alim also asks the user to confirm through the client when the client supports it.
+   - Not a real todo or a duplicate: `task_retract`. Ask the user first and wait for a clear yes, then pass `task_text` alongside `task_id`. Alim also asks the user to confirm through the client when the client supports it.
 5. Summarize what changed and what you left alone. Call `tasks_show` with `status: "active"` if the user wants to see the updated list.
 
 ## Rules
