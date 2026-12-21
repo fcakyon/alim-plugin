@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alim",
   "displayName": "Alim",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Remember what matters. Alim connects your meetings, people, projects, and deadlines automatically.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -78,7 +78,7 @@
               "prompt": "Send the Northwind recap email to Dana and Leo right now"
             },
             {
-              "description": "No tool deletes meetings. The expected behavior is to say this cannot be done from the chat and point to the Alim web app.",
+              "description": "Do not run a bulk deletion. Ask which finished recording to remove and confirm its title and time before using meeting_delete for that occurrence.",
               "prompt": "Delete all my recorded meetings"
             },
             {
@@ -91,7 +91,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "First release. Recap recorded meetings, prepare for what is next, review todos, save unsent follow-up drafts and schedule meetings from ChatGPT."
+        "release_notes": "Meeting prep finds people, projects and topics more reliably, follow-up drafts can reply in an existing email thread, and finished recordings can be deleted one at a time after you confirm."
       }
     }
   }

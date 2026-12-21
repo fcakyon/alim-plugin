@@ -20,7 +20,8 @@ Turn one recorded conversation into a short recap in plain words, then save what
 4. Offer to save the things to do that are not already in `todos`. After the user agrees, call `task_create` with `text`, `source_meeting_id`, the `evidence_segment_ids` of the passage that states it, and `assignee_person_id` or `assignee_name` and `due_at` when the conversation named them.
 5. When the user wants to send notes to others, save a follow-up email draft.
    - Call `connections_list` and pick an account with `kind: "email"`. Ask the user when there is more than one. If there is none, offer `connection_add` with `provider: "gmail"` or `"outlook"` and `write: true`, since saving drafts needs it.
-   - Show the text first, then call `email_provider_draft_open` with `source_kind: "meeting"`, `source_id` set to the meeting ID, `account_id`, `subject`, `body` and the recipients in `to`.
+   - Sign with the user's name. For replies, prefer the name they used in earlier sent messages in that thread. If unknown, omit the name. Never sign as Alim.
+   - Check `email_threads_list` if the message may reply to an existing email thread. Show the text first, then call `email_provider_draft_open`: pass `source_kind: "email"`, `source_id` set to the thread ID, and `mode: "reply"` when continuing an existing thread, or pass `source_kind: "meeting"`, `source_id` set to the meeting ID, and `mode: "new"` with a fresh `subject` (never prefixed with `Re:`) for a new standalone thread, along with `account_id`, `body` and the recipients in `to`.
    - The draft stays unsent. Tell the user to review and send it from their mail app.
 6. Call `meeting_show` if the user wants to see the conversation.
 
